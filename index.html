@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche Événement</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Fiche Événement</div>
+        <button class="close-sidebar" id="closeSidebar" type="button">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <details class="nav-group" open>
+          <summary>Formulaire</summary>
+          <div class="nav-group-items">
+            <button type="button" class="nav-item active" data-step="0">Client</button>
+            <button type="button" class="nav-item" data-step="1">Événement</button>
+            <button type="button" class="nav-item" data-step="2">Participants</button>
+            <button type="button" class="nav-item" data-step="3">Restauration</button>
+            <button type="button" class="nav-item" data-step="4">Boissons</button>
+            <button type="button" class="nav-item" data-step="5">Logistique</button>
+            <button type="button" class="nav-item" data-step="6">Commercial</button>
+            <button type="button" class="nav-item" data-step="7">Validation</button>
+          </div>
+        </details>
+
+        <details class="nav-group" open>
+          <summary>Interne</summary>
+          <div class="nav-group-items">
+            <button type="button" class="nav-item" data-step="8">Note aux développeurs</button>
+            <button type="button" class="nav-item" data-step="9">Résumé</button>
+          </div>
+        </details>
+      </nav>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="burger" id="burger" type="button">☰</button>
+          <div>
+            <h1>Fiche Événement (interne)</h1>
+            <p class="subtitle">Catégorie par catégorie → résumé staff → envoi WhatsApp à l’équipe</p>
+          </div>
+        </div>
+        <div class="status-pill" id="statusPill">Brouillon</div>
+      </header>
+
+      <section class="progress-card">
+        <div class="progress-top">
+          <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="step-counter" id="stepCounter">Étape 1 / 10</div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <form id="eventForm">
+          <!-- STEP 1 -->
+          <section class="step active" data-step="0">
+            <h2>Client</h2>
+
+            <div class="grid">
+              <div class="field">
+                <label for="client_societe">Nom / Société *</label>
+                <input id="client_societe" name="client_societe" type="text" required placeholder="Ex : Société Dupont / Marie Dupont" />
+              </div>
+
+              <div class="field">
+                <label for="client_contact">Contact principal *</label>
+                <input id="client_contact" name="client_contact" type="text" required placeholder="Prénom Nom" />
+              </div>
+
+              <div class="field">
+                <label for="client_tel">Téléphone *</label>
+                <input id="client_tel" name="client_tel" type="text" required placeholder="06 12 34 56 78" />
+              </div>
+
+              <div class="field">
+                <label for="client_email">Email</label>
+                <input id="client_email" name="client_email" type="email" placeholder="nom@email.com" />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label>Besoin de facture ? *</label>
+              <div class="radio-group">
+                <label class="chip"><input type="radio" name="facture" value="Oui" required> Oui</label>
+                <label class="chip"><input type="radio" name="facture" value="Non"> Non</label>
+              </div>
+            </div>
+
+            <div id="factureBloc" class="conditional-block hidden">
+              <div class="grid">
+                <div class="field">
+                  <label for="facture_adresse">Adresse de facturation</label>
+                  <textarea id="facture_adresse" name="facture_adresse" placeholder="Adresse complète"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="facture_pro">Infos société (si pro)</label>
+                  <textarea id="facture_pro" name="facture_pro" placeholder="Ex : Nom société, SIRET, TVA intracom…"></textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section class="step" data-step="1">
+            <h2>Événement</h2>
+
+            <div class="grid">
+              <div class="field">
+                <label for="event_nom">Nom interne (pour l’équipe)</label>
+                <input id="event_nom" name="event_nom" type="text" placeholder="Ex : Anniv Paul – 30 ans / Afterwork ACME" />
+              </div>
+
+              <div class="field">
+                <label for="event_type">Type d’événement *</label>
+                <select id="event_type" name="event_type" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Anniversaire</option>
+                  <option>Afterwork</option>
+                  <option>Repas entreprise</option>
+                  <option>EVG/EVJF</option>
+                  <option>Pot de départ</option>
+                  <option>Mariage</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+
+              <div id="eventTypeAutreBloc" class="field hidden">
+                <label for="event_type_autre">Préciser le type d’événement *</label>
+                <input id="event_type_autre" name="event_type_autre" type="text" placeholder="Ex : tournage, lancement produit…" />
+              </div>
+
+              <div class="field">
+                <label for="event_date">Date *</label>
+                <input id="event_date" name="event_date" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="event_responsable">Responsable sur place (Jour J) *</label>
+                <input id="event_responsable" name="event_responsable" type="text" required placeholder="Nom + téléphone si possible" />
+              </div>
+
+              <div class="field">
+                <label for="h_debut">Heure de début *</label>
+                <input id="h_debut" name="h_debut" type="time" required />
+              </div>
+
+              <div class="field">
+                <label for="h_fin">Heure de fin estimée *</label>
+                <input id="h_fin" name="h_fin" type="time" required />
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 3 -->
+          <section class="step" data-step="2">
+            <h2>Participants</h2>
+
+            <div class="grid">
+              <div class="field">
+                <label for="p_estime">Nombre de particpants *</label>
+                <input id="p_estime" name="p_estime" type="number" min="0" required placeholder="Ex : 45" />
+              </div>
+
+              <div class="field">
+                <label for="p_split">Adultes / enfants</label>
+                <input id="p_split" name="p_split" type="text" placeholder="Ex : 45 adultes / 0 enfant" />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label>Allergies / régimes ? *</label>
+              <div class="radio-group">
+                <label class="chip"><input type="radio" name="allergies_yn" value="Oui" required> Oui</label>
+                <label class="chip"><input type="radio" name="allergies_yn" value="Non"> Non</label>
+              </div>
+            </div>
+
+            <div id="allergiesBloc" class="conditional-block hidden">
+              <div class="field">
+                <label for="allergies_detail">Détails (avec quantités) *</label>
+                <textarea id="allergies_detail" name="allergies_detail" placeholder="Ex : 2 végétariens, 1 sans gluten, 1 allergie arachides…"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 4 -->
+          <section class="step" data-step="3">
+            <h2>Restauration</h2>
+
+            <div class="grid">
+              <div class="field">
+                <label for="food_type">Type de prestation *</label>
+                <select id="food_type" name="food_type" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Cocktail</option>
+                  <option>Buffet</option>
+                  <option>Repas assis</option>
+                  <option>Tapas / planches</option>
+                  <option>Uniquement boissons</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="food_formule">Formule / menu choisi *</label>
+                <input id="food_formule" name="food_formule" type="text" required placeholder="Ex : Formule cocktail 12 pièces / Menu Groupe A" />
+              </div>
+
+              <div class="field">
+                <label for="food_options">Options supplémentaires</label>
+                <input id="food_options" name="food_options" type="text" placeholder="Ex : fromage, pièce montée, café…" />
+              </div>
+
+              <div class="field">
+                <label for="food_notes">Notes restauration</label>
+                <input id="food_notes" name="food_notes" type="text" placeholder="Ex : service en continu, plat unique…" />
+              </div>
+            </div>
+
+            <div id="repasAssisBloc" class="conditional-block hidden">
+              <div class="divider"></div>
+
+              <div class="grid">
+                <div class="field">
+                  <label for="food_entree">Entrée</label>
+                  <input id="food_entree" name="food_entree" type="text" />
+                </div>
+
+                <div class="field">
+                  <label for="food_plat">Plat</label>
+                  <input id="food_plat" name="food_plat" type="text" />
+                </div>
+
+                <div class="field">
+                  <label for="food_dessert">Dessert</label>
+                  <input id="food_dessert" name="food_dessert" type="text" />
+                </div>
+
+                <div class="field">
+                  <label for="food_alt">Alternative(s)</label>
+                  <input id="food_alt" name="food_alt" type="text" placeholder="Option végétarienne, etc." />
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label>Gâteau ? *</label>
+              <div class="radio-group">
+                <label class="chip"><input type="radio" name="gateau_yn" value="Oui" required> Oui</label>
+                <label class="chip"><input type="radio" name="gateau_yn" value="Non"> Non</label>
+              </div>
+            </div>
+
+            <div id="gateauBloc" class="conditional-block hidden">
+              <div class="grid">
+                <div class="field">
+                  <label for="gateau_source">Fourni par</label>
+                  <select id="gateau_source" name="gateau_source">
+                    <option value="" selected disabled>Choisir…</option>
+                    <option>Établissement</option>
+                    <option>Client</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="gateau_matos">Besoin assiettes/bougies/coupe ?</label>
+                  <input id="gateau_matos" name="gateau_matos" type="text" placeholder="Ex : 45 assiettes + bougies" />
+                </div>
+
+                <div class="field">
+                  <label for="gateau_notes">Notes gâteau</label>
+                  <input id="gateau_notes" name="gateau_notes" type="text" placeholder="Ex : conserver au frais, couteau…" />
+                </div>
+
+                <div class="field">
+                  <label for="gateau_autre">Autre</label>
+                  <input id="gateau_autre" name="gateau_autre" type="text" placeholder="Détails complémentaires" />
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="field">
+                <label>Droit de coupe ? *</label>
+                <div class="radio-group">
+                  <label class="chip"><input type="radio" name="gateau_coupe_yn" value="Oui"> Oui</label>
+                  <label class="chip"><input type="radio" name="gateau_coupe_yn" value="Non" checked> Non</label>
+                </div>
+              </div>
+
+              <div id="gateauCoupeBloc" class="conditional-block hidden">
+                <div class="grid">
+                  <div class="field">
+                    <label for="gateau_prix_part">Prix par part (€) *</label>
+                    <input id="gateau_prix_part" name="gateau_prix_part" type="number" min="0" step="0.01" placeholder="Ex : 2.50" />
+                  </div>
+
+                  <div class="field">
+                    <label for="gateau_nb_parts">Nombre de parts</label>
+                    <input id="gateau_nb_parts" name="gateau_nb_parts" type="number" min="0" step="1" placeholder="Ex : 12" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 5 -->
+          <section class="step" data-step="4">
+            <h2>Boissons</h2>
+
+            <div class="grid">
+              <div class="field">
+                <label for="drink_mode">Mode de conso *</label>
+                <select id="drink_mode" name="drink_mode" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>À la carte</option>
+                  <option>Forfait</option>
+                  <option>Open bar</option>
+                  <option>Tickets conso</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="drink_inclus">Contenu (inclus) *</label>
+                <input id="drink_inclus" name="drink_inclus" type="text" required placeholder="Ex : bières + vin + softs / cocktails sélection…" />
+              </div>
+
+              <div class="field">
+                <label for="drink_bulles">Champagne / bulles</label>
+                <select id="drink_bulles" name="drink_bulles">
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Non</option>
+                  <option>Oui – à la bouteille</option>
+                  <option>Oui – coupe / accueil</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="drink_notes_short">Notes boissons</label>
+                <input id="drink_notes_short" name="drink_notes_short" type="text" placeholder="Ex : marques, premium oui/non…" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="drink_notes">Détails boissons</label>
+              <textarea id="drink_notes" name="drink_notes" placeholder="Ex : restrictions, spiritueux premium, quantités, organisation bar…"></textarea>
+            </div>
+          </section>
+
+          <!-- STEP 6 -->
+          <section class="step" data-step="5">
+            <h2>Logistique</h2>
+
+            <div class="grid">
+              <div class="field">
+                <label for="log_espace">Espace réservé *</label>
+                <select id="log_espace" name="log_espace" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Eden</option>
+                  <option>Culte</option>
+                  <option>Terminus</option>
+                  <option>Privatisation totale</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="log_config">Configuration *</label>
+                <select id="log_config" name="log_config" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Assis</option>
+                  <option>Debout</option>
+                  <option>Mixte</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="log_deco">Décoration ?</label>
+                <select id="log_deco" name="log_deco">
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Non</option>
+                  <option>Oui – client</option>
+                  <option>Oui – établissement</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="log_notes_short">Notes rapides</label>
+                <input id="log_notes_short" name="log_notes_short" type="text" placeholder="Ex : table cadeaux, zone DJ…" />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label>Matériel</label>
+              <div class="checkbox-group">
+                <label class="chip"><input type="checkbox" name="matos" value="Micro"> Micro</label>
+                <label class="chip"><input type="checkbox" name="matos" value="Enceinte / sono"> Enceinte / sono</label>
+                <label class="chip"><input type="checkbox" name="matos" value="Écran"> Écran</label>
+                <label class="chip"><input type="checkbox" name="matos" value="Vidéoprojecteur"> Vidéoprojecteur</label>
+                <label class="chip"><input type="checkbox" name="matos" value="Prise DJ"> Prise DJ</label>
+                <label class="chip"><input type="checkbox" name="matos" value="Prise DJ"> Aucun</label>
+            </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="grid">
+              <div class="field">
+                <label for="log_anim">Musique / animation</label>
+                <input id="log_anim" name="log_anim" type="text" placeholder="Ex : playlist / DJ / discours" />
+              </div>
+
+              <div class="field">
+                <label for="log_acces">Accès installation / livraisons</label>
+                <input id="log_acces" name="log_acces" type="text" placeholder="Ex : déco + gâteau livrés avant le début" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="log_notes">Notes staff</label>
+              <textarea id="log_notes" name="log_notes" placeholder="Ex : pas de confettis, accueil au bar…"></textarea>
+            </div>
+          </section>
+
+          <!-- STEP 7 -->
+          <section class="step" data-step="6">
+            <h2>Commercial</h2>
+
+            <div class="grid">
+              <div class="field">
+                <label for="com_tarif">Tarif par personne (€)</label>
+                <input id="com_tarif" name="com_tarif" type="number" min="0" step="0.01" placeholder="Ex : 38" />
+              </div>
+
+              <div class="field">
+                <label for="com_budget">Budget client</label>
+                <input id="com_budget" name="com_budget" type="text" placeholder="Ex : 2000€" />
+              </div>
+
+              <div class="field">
+                <label for="com_total">Total global calculé</label>
+                <input id="com_total" name="com_total" type="text" readonly placeholder="Calcul automatique" />
+              </div>
+
+              <div class="field">
+                <label for="com_paiement">Mode de paiement *</label>
+                <select id="com_paiement" name="com_paiement" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>CB</option>
+                  <option>Virement</option>
+                  <option>Espèces</option>
+                  <option>Mixte</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="grid">
+              <div class="field">
+                <label for="com_acompte">Montant / % *</label>
+                <input id="com_acompte" name="com_acompte" type="text" required placeholder="Ex : 30% / 600€" />
+              </div>
+
+              <div class="field">
+                <label for="com_acompte_statut">Statut acompte *</label>
+                <select id="com_acompte_statut" name="com_acompte_statut" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Demandé</option>
+                  <option>En Attente</option>
+                  <option>Reçu</option>
+                  <option>Non requis</option>
+                </select>
+              </div>
+
+              <div id="acompteDateRecuBloc" class="field hidden">
+                <label for="com_acompte_date">Date acompte reçu *</label>
+                <input id="com_acompte_date" name="com_acompte_date" type="date" />
+              </div>
+
+              <div id="acompteDeadlineBloc" class="field hidden">
+                <label for="com_acompte_deadline">Date limite</label>
+                <input id="com_acompte_deadline" name="com_acompte_deadline" type="date" />
+              </div>
+            </div>
+
+            <div class="field total-box">
+              <label>Détail du calcul</label>
+              <div id="com_total_detail" class="calc-detail">Le total se calcule automatiquement selon les participants, le tarif et le droit de coupe.</div>
+            </div>
+
+            <div class="field">
+              <label for="com_conditions">Conditions / points d’attention</label>
+              <textarea id="com_conditions" name="com_conditions" placeholder="Annulation, no-show, dépassement horaires, casse…"></textarea>
+            </div>
+          </section>
+
+          <!-- STEP 8 -->
+          <section class="step" data-step="7">
+            <h2>Validation</h2>
+
+            <div class="grid">
+              <div class="field">
+                <label for="val_statut">Statut *</label>
+                <select id="val_statut" name="val_statut" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Confirmé</option>
+                  <option>En Attente</option>
+                  <option>Annulé</option>
+                  <option>Terminé</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="val_responsable">Responsable interne *</label>
+                <input id="val_responsable" name="val_responsable" type="text" required placeholder="Manager / commercial" />
+              </div>
+
+              <div class="field">
+                <label for="val_devis_envoi">Date d’envoi du devis</label>
+                <input id="val_devis_envoi" name="val_devis_envoi" type="date" />
+              </div>
+
+              <div class="field">
+                <label for="val_nb_final">Nombre final confirmé</label>
+                <input id="val_nb_final" name="val_nb_final" type="number" min="0" placeholder="Ex : 42" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="val_notes">Notes validation</label>
+              <textarea id="val_notes" name="val_notes" placeholder="Infos internes (signature, échanges, détails)…"></textarea>
+            </div>
+          </section>
+
+          <!-- STEP 9 -->
+          <section class="step" data-step="8">
+            <h2>Note aux développeurs</h2>
+
+            <div class="field">
+              <label for="dev_phone">Numéro WhatsApp développeur</label>
+              <input id="dev_phone" name="dev_phone" type="text" placeholder="33778212115" />
+            </div>
+
+            <div class="field">
+              <label for="dev_notes">Demandes de changements / rajouts</label>
+              <textarea
+                id="dev_notes"
+                name="dev_notes"
+                placeholder="Ex : ajouter un champ DJ, revoir le calcul de l’acompte, améliorer l’ergonomie mobile, corriger l’affichage du résumé..."
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <button type="button" class="btn ghost" id="sendDevNoteBtn">Envoyer uniquement la note dev</button>
+            </div>
+          </section>
+
+          <!-- STEP 10 -->
+          <section class="step" data-step="9">
+            <h2>Résumé</h2>
+
+            <p class="summary-help">Le texte ci-dessous est envoyé à chaque membre via WhatsApp.</p>
+
+            <div class="summary" id="summary"></div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label for="staffNumbers">Numéros équipe (1 par ligne)</label>
+              <textarea id="staffNumbers" placeholder="33611111111
+33622222222
+33633333333
+33644444444"></textarea>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button type="button" class="btn secondary" id="prevBtn">Précédent</button>
+            <div class="actions-right">
+              <button type="button" class="btn ghost" id="copyBtn">Copier le résumé</button>
+              <button type="button" class="btn primary" id="nextBtn">Suivant</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
